@@ -89,9 +89,39 @@ document.addEventListener("DOMContentLoaded", function () {
 
     form.addEventListener("submit", async function (event) {
         event.preventDefault();
-        setLoading(true);
         successMessage.classList.add("d-none");
         errorMessage.classList.add("d-none");
+
+        const phEl = document.getElementById("soil-ph");
+        const moistureEl = document.getElementById("moisture");
+        const nEl = document.getElementById("nitrogen");
+        const pEl = document.getElementById("phosphorus");
+        const kEl = document.getElementById("potassium");
+
+        const checks = [
+            { el: phEl, label: "Soil pH", min: 0, max: 14 },
+            { el: moistureEl, label: "Soil Moisture (%)", min: 0, max: 100 },
+            { el: nEl, label: "Nitrogen (N)", min: 0, max: 100000 },
+            { el: pEl, label: "Phosphorus (P)", min: 0, max: 100000 },
+            { el: kEl, label: "Potassium (K)", min: 0, max: 100000 },
+        ];
+
+        for (const item of checks) {
+            const raw = item.el.value.trim();
+            if (!raw) {
+                showError(`Please enter ${item.label}.`);
+                item.el.focus();
+                return;
+            }
+            const num = Number(raw);
+            if (Number.isNaN(num) || num < item.min || num > item.max) {
+                showError(`${item.label} must be between ${item.min} and ${item.max}.`);
+                item.el.focus();
+                return;
+            }
+        }
+
+        setLoading(true);
 
         try {
             const data = new FormData();
@@ -149,7 +179,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 headerRow.append(title, badge);
 
-                // Visual pH & Moisture Gauges
                 const gauges = document.createElement("div");
                 gauges.className = "row g-3 mb-3 p-3 rounded-3 bg-white border";
 
