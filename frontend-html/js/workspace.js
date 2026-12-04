@@ -2,6 +2,7 @@
     const NAV_ITEMS = [
         { href: "dashboard.html", label: "Dashboard", icon: "bi-grid-1x2-fill" },
         { href: "soil-analysis.html", label: "Soil Analysis", icon: "bi-droplet-half" },
+        { href: "soil-data.html", label: "Soil Data", icon: "bi-database-gear" },
         { href: "crop-recommendation.html", label: "Crop Recommendation", icon: "bi-flower1" },
         { href: "weather.html", label: "Weather & Irrigation", icon: "bi-cloud-sun-fill" },
         { href: "crop-care.html", label: "Crop Care", icon: "bi-shield-check" },

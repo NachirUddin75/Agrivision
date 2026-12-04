@@ -1,6 +1,6 @@
 from django.urls import path
 
-from .views import SoilAnalysisListCreateView
+from .views import SoilAnalysisListCreateView, SoilAnalysisDetailView
 
 
 urlpatterns = [
@@ -8,5 +8,10 @@ urlpatterns = [
         "",
         SoilAnalysisListCreateView.as_view(),
         name="soil-analysis",
+    ),
+    path(
+        "<int:pk>/",
+        SoilAnalysisDetailView.as_view(),
+        name="soil-analysis-detail",
     ),
 ]

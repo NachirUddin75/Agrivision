@@ -114,13 +114,14 @@ window.addEventListener(
 
 
             const protectedPages = [
-                "dashboard.html",
-                "soil-analysis.html",
-                "crop-recommendation.html",
-                "crop-care.html",
-                "weather.html",
-                "support.html"
-            ];
+            "dashboard.html",
+            "soil-analysis.html",
+            "soil-data.html",
+            "crop-recommendation.html",
+            "crop-care.html",
+            "weather.html",
+            "support.html"
+        ];
 
 
             if (
