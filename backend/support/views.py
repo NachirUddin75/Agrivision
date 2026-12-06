@@ -9,7 +9,9 @@ from .models import SupportRequest, SupportReply
 from .serializers import (
     SupportRequestSerializer,
     SupportReplySerializer,
+    ContactUsSerializer,
 )
+from .email_service import send_contact_us_email
 
 
 class SupportRequestListCreateView(

@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     showAlert("success", data.message || "Your message has been sent!");
                     form.reset();
                 } else {
-                    const firstErr = data.message || Object.values(data).flat()[0] || "Could not send message. Please check your inputs.";
+                    const firstErr = data.message || data.detail || Object.values(data).flat()[0] || `Could not send message (HTTP ${res.status}). Please try again.`;
                     showAlert("danger", String(firstErr));
                 }
             } catch {
