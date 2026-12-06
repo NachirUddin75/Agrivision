@@ -8,6 +8,7 @@ from django.utils import timezone
 
 from rest_framework import status
 from rest_framework.permissions import AllowAny
+from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -72,9 +73,11 @@ class RegisterView(APIView):
             )
 
             # Frontend verification URL
-            frontend_url = os.getenv(
-                "FRONTEND_URL",
-                "http://localhost:5173"
+            frontend_url = (
+                os.getenv("FRONTEND_URL", "http://localhost:5173")
+                .split(",")[0]
+                .strip()
+                .rstrip("/")
             )
 
             verification_url = (
@@ -275,6 +278,8 @@ class CheckUsernameView(APIView):
 class LoginView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 
@@ -324,6 +329,8 @@ class LoginView(APIView):
 class RequestOTPView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 
@@ -393,6 +400,8 @@ class RequestOTPView(APIView):
 class VerifyOTPView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 
@@ -480,6 +489,8 @@ class VerifyOTPView(APIView):
 class ForgotPasswordRequestView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 
@@ -548,6 +559,8 @@ class ForgotPasswordRequestView(APIView):
 class VerifyPasswordResetOTPView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 
@@ -606,6 +619,8 @@ class VerifyPasswordResetOTPView(APIView):
 class ResetPasswordView(APIView):
     permission_classes = [AllowAny]
     authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
 
     def post(self, request):
 

@@ -79,7 +79,8 @@ def _post_gemini(key, model, body):
 def generate_ai_recommendations(soil, force_refresh=False, cache_only=False):
     """Use Gemini to generate 6 tailored crop recommendations and care plans for the user's soil."""
     key, model = _get_api_config()
-    cache_key = f"agrivision:ai_recs:{soil.id}:{model}"
+    updated_tag = soil.updated_at.isoformat() if getattr(soil, "updated_at", None) else "0"
+    cache_key = f"agrivision:ai_recs:{soil.id}:{updated_tag}:{model}"
     if not force_refresh:
         cached = cache.get(cache_key)
         if cached is not None:

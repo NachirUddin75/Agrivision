@@ -96,6 +96,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const next = new URLSearchParams(window.location.search);
             next.set("soil_id", String(reply.data.analysis.id));
             next.set("crop", cropSelector.value);
+            if (reply.data.ai_powered) next.set("use_ai", "1");
             next.delete("refresh");
             window.location.search = next.toString();
         });
@@ -210,7 +211,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             const link = document.createElement("a");
             link.className = "btn btn-outline-success fw-semibold mt-2";
             link.textContent = "View Care Plan →";
-            link.href = `crop-care.html?soil_id=${encodeURIComponent(reply.data.analysis.id)}&crop=${encodeURIComponent(crop.name)}`;
+            link.href = `crop-care.html?soil_id=${encodeURIComponent(reply.data.analysis.id)}&crop=${encodeURIComponent(crop.name)}${reply.data.ai_powered ? "&use_ai=1" : ""}`;
 
             card.append(topRow, title, meta, reason, link);
             col.append(card);

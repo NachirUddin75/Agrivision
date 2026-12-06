@@ -28,6 +28,15 @@ document.addEventListener("DOMContentLoaded", () => {
         soil_image: "Soil Image",
     };
 
+    function escapeHtml(val) {
+        return String(val ?? "")
+            .replaceAll("&", "&amp;")
+            .replaceAll("<", "&lt;")
+            .replaceAll(">", "&gt;")
+            .replaceAll('"', "&quot;")
+            .replaceAll("'", "&#39;");
+    }
+
     function formatDateTime(iso) {
         if (!iso) return "—";
         const d = new Date(iso);
@@ -259,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         <i class="bi bi-clock text-success me-1"></i>
                         ${formatDateTime(entry.updated_at)}
                     </span>
-                    <span class="badge bg-light text-secondary border">Updated by ${entry.changed_by_name || "User"}</span>
+                    <span class="badge bg-light text-secondary border">Updated by ${escapeHtml(entry.changed_by_name || "User")}</span>
                 `;
 
                 const changesList = document.createElement("div");

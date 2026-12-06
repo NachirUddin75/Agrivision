@@ -58,6 +58,11 @@ class RecommendationView(APIView):
 
         selected = request.query_params.get("crop", "")
         crop = next((c for c in results if c["name"].lower() == selected.lower()), None) if selected else (results[0] if results else None)
+        if selected and crop is None and not ai_powered and not use_ai:
+            results, method, ai_powered, disclaimer = _resolve_recommendations(
+                analysis, use_ai=True, force_refresh=force_refresh
+            )
+            crop = next((c for c in results if c["name"].lower() == selected.lower()), None)
         if selected and crop is None:
             raise ValidationError({"crop": "Unknown crop name."})
 

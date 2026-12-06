@@ -1,3 +1,4 @@
+import threading
 from django.contrib import admin, messages
 from django.http import HttpResponseRedirect
 from django.middleware.csrf import get_token
@@ -7,6 +8,9 @@ from django.utils.html import format_html
 from django.utils.safestring import mark_safe
 
 from .models import SupportRequest, SupportReply
+
+
+_thread_local = threading.local()
 
 
 @admin.register(SupportRequest)
@@ -593,7 +597,7 @@ class SupportRequestAdmin(admin.ModelAdmin):
         extra_context=None,
     ):
 
-        self._current_request = request
+        _thread_local.request = request
 
         return super().change_view(
             request,
