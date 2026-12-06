@@ -82,3 +82,27 @@ class SupportRequestSerializer(serializers.ModelSerializer):
             "created_at",
             "updated_at",
         ]
+
+class ContactUsSerializer(serializers.Serializer):
+    email = serializers.EmailField(max_length=254)
+    title = serializers.CharField(max_length=200)
+    address = serializers.CharField(max_length=300)
+    description = serializers.CharField(max_length=3000)
+
+    def validate_title(self, value):
+        cleaned = value.strip()
+        if not cleaned:
+            raise serializers.ValidationError("Title is required.")
+        return cleaned
+
+    def validate_address(self, value):
+        cleaned = value.strip()
+        if not cleaned:
+            raise serializers.ValidationError("Address is required.")
+        return cleaned
+
+    def validate_description(self, value):
+        cleaned = value.strip()
+        if not cleaned:
+            raise serializers.ValidationError("Description is required.")
+        return cleaned

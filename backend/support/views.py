@@ -1,5 +1,7 @@
 from rest_framework import generics, status
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.throttling import ScopedRateThrottle
+from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework_simplejwt.authentication import JWTAuthentication
 
@@ -122,4 +124,34 @@ class SupportReplyCreateView(
         return Response(
             serializer.data,
             status=status.HTTP_201_CREATED,
+        )
+
+
+class ContactUsView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "auth_otp"
+
+    def post(self, request):
+        serializer = ContactUsSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+        data = serializer.validated_data
+        sent = send_contact_us_email(
+            email=data["email"],
+            title=data["title"],
+            address=data["address"],
+            description=data["description"],
+        )
+        if not sent:
+            return Response(
+                {"message": "Unable to send your message right now. Please try again later."},
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        return Response(
+            {"message": "Thank you for contacting Agrivision! Your message has been sent."},
+            status=status.HTTP_200_OK,
         )
